@@ -1,0 +1,7 @@
+{
+  "minimum_expected_judges": 3,
+  "minimum_agreement": 2,
+  "confidence_threshold": 0.8,
+  "identity_blinding": true,
+  "headline_manual_adjustment": false
+}

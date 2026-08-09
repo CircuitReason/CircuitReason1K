@@ -1,0 +1,1 @@
+"""Paper-aligned construction stages."""

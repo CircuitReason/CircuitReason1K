@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CircuitReason-1K item",
+  "type": "object",
+  "required": [
+    "id", "family_id", "language", "task_type", "difficulty",
+    "image_paths", "question", "answer", "short_answer",
+    "reference_solution", "source", "verification"
+  ],
+  "properties": {
+    "id": {"type": "string"},
+    "family_id": {"type": "string"},
+    "language": {"enum": ["en", "zh"]},
+    "task_type": {
+      "enum": ["dc", "ac_phasor", "transient", "frequency", "symbolic", "mixed"]
+    },
+    "difficulty": {"enum": ["direct", "multi_step", "long_horizon"]},
+    "image_paths": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+    "question": {"type": "string"},
+    "answer": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": {"enum": ["numeric", "expression", "structured", "choice", "boolean"]},
+        "value": {},
+        "unit": {"type": "string"},
+        "absolute_tolerance": {"type": "number", "minimum": 0}
+      }
+    },
+    "short_answer": {"type": "string"},
+    "reference_solution": {
+      "type": "object",
+      "required": ["reasoning", "final_answer"],
+      "properties": {
+        "reasoning": {"type": "string"},
+        "final_answer": {"type": "string"}
+      }
+    },
+    "distractors": {
+      "type": "array",
+      "items": {"type": "string"},
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "source": {"type": "object"},
+    "verification": {"type": "object"}
+  }
+}

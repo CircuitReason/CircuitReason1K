@@ -1,0 +1,31 @@
+project: CircuitReason-1K
+
+paths:
+  raw_pdfs: data/raw_pdfs
+  work_dir: runs/build
+  release_dir: release
+
+mineru:
+  command: ["mineru", "-p", "{pdf}", "-o", "{output}"]
+
+models:
+  aligner: qwen-vl-max
+  gold_builder: qwen-vl-max
+  blind_solver: qwen-vl-max
+  source_reviewer: qwen-vl-max
+
+alignment:
+  page_radius: 1
+  expanded_radius: 2
+  render_dpi: 340
+  require_image_shuffle: true
+  require_text_only_check: true
+
+verification:
+  max_relative_tolerance: 0.02
+  retain_hard_disagreement: true
+
+release:
+  id_prefix: circuitreason
+  languages: [en, zh]
+  difficulties: [direct, multi_step, long_horizon]

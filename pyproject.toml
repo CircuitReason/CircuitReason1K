@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "circuitreason"
+version = "0.1.0"
+description = "Construction and evaluation code for CircuitReason-1K"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "openai>=1.40",
+  "pymupdf>=1.24",
+  "pyyaml>=6.0"
+]
+
+[project.scripts]
+circuitreason = "circuitreason.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,36 @@
+{
+  "id": "circuitreason_000001",
+  "family_id": "book_01_example_3_1",
+  "language": "en",
+  "task_type": "dc",
+  "difficulty": "multi_step",
+  "image_paths": ["images/circuitreason_000001_0.png"],
+  "question": "Determine the current indicated in the circuit.",
+  "answer": {
+    "type": "numeric",
+    "value": 2.0,
+    "unit": "A",
+    "absolute_tolerance": 0.02
+  },
+  "short_answer": "$2.0\\,\\mathrm{A}$",
+  "reference_solution": {
+    "reasoning": "Apply KCL and solve the resulting node equation.",
+    "final_answer": "$2.0\\,\\mathrm{A}$"
+  },
+  "distractors": [
+    "$-2.0\\,\\mathrm{A}$",
+    "$0.5\\,\\mathrm{A}$",
+    "$4.0\\,\\mathrm{A}$"
+  ],
+  "source": {
+    "book_id": "book_01",
+    "problem_id": "Example 3.1",
+    "question_pages": [42],
+    "solution_pages": [43]
+  },
+  "verification": {
+    "status": "verified",
+    "deterministic_agreement": true,
+    "hard_disagreement": false
+  }
+}

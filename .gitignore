@@ -1,0 +1,9 @@
+.DS_Store
+.env
+.venv/
+__pycache__/
+*.py[cod]
+runs/
+release/
+data/raw_pdfs/*
+!data/raw_pdfs/.gitkeep
